@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:frost_nav_bar/frost_nav_bar.dart';
 
@@ -26,7 +27,7 @@ class _FrostNavBarExampleAppState extends State<FrostNavBarExampleApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    final app = MaterialApp(
       title: 'Frost Nav Bar Demo',
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
@@ -47,6 +48,76 @@ class _FrostNavBarExampleAppState extends State<FrostNavBarExampleApp> {
       home: ExampleHomePage(
         onToggleTheme: _toggleTheme,
         isDark: _themeMode == ThemeMode.dark,
+      ),
+    );
+
+    // On web with wide screens, wrap in a phone-sized frame
+    if (!kIsWeb) return app;
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      themeMode: _themeMode,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF1E99D3),
+          brightness: Brightness.light,
+        ),
+        useMaterial3: true,
+      ),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF1E99D3),
+          brightness: Brightness.dark,
+        ),
+        useMaterial3: true,
+      ),
+      home: Scaffold(
+        backgroundColor: _themeMode == ThemeMode.dark
+            ? const Color(0xFF1A1A2E)
+            : const Color(0xFFF0F2F5),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Title
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Text(
+                  '🧊 Frost Nav Bar — Live Demo',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: _themeMode == ThemeMode.dark
+                        ? Colors.white
+                        : const Color(0xFF1E1E2E),
+                  ),
+                ),
+              ),
+              // Phone frame
+              Container(
+                width: 390,
+                height: 844,
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(44),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.3),
+                      blurRadius: 40,
+                      spreadRadius: 2,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
+                ),
+                padding: const EdgeInsets.all(8),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(38),
+                  child: app,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
