@@ -3,7 +3,9 @@
 A premium frosted-glass bottom navigation bar for Flutter with a draggable indicator, smooth animations, badge support, and full RTL compatibility.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Abdualsslam/frost_nav_bar/main/assets/screenshots/preview.gif" width="320" alt="Frost Nav Bar Preview" />
+  <img src="https://raw.githubusercontent.com/Abdualsslam/frost_nav_bar/main/assets/screenshots/preview.gif" width="280" alt="Frost Nav Bar Demo" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Abdualsslam/frost_nav_bar/main/assets/screenshots/real_project.gif" width="280" alt="Real Project Example" />
 </p>
 
 <p align="center">
