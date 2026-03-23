@@ -1,0 +1,33 @@
+name: frost_nav_bar
+description: A premium frosted-glass bottom navigation bar with draggable indicator, smooth animations, badge support, and full RTL compatibility.
+version: 0.1.0
+homepage: https://github.com/Abdualsslam/frost_nav_bar
+repository: https://github.com/Abdualsslam/frost_nav_bar
+issue_tracker: https://github.com/Abdualsslam/frost_nav_bar/issues
+
+topics:
+  - navigation
+  - bottom-navigation-bar
+  - glassmorphism
+  - ui
+  - widget
+
+screenshots:
+  - description: 'Frost Nav Bar in light and dark mode'
+    path: assets/screenshots/preview.gif
+
+environment:
+  sdk: ^3.5.0
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
